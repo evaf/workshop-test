@@ -84,29 +84,21 @@ instances:
   # Keep the indentation exactly as in the examples: "- slug:" is indented
   # by two spaces, and the other fields of the entry by four.
 
-  - slug: "0000"
+  - slug: "2609"
     label: "September 2026"
+    status: previous
+    visible: true
+    show_in_hero: true
+    instance_url: "./2609/"
+    registration_url: ""
+    sort_key: 202609
+
+
+  - slug: "2709"
+    label: "September 2027"
     status: current
     visible: true
     show_in_hero: true
-    instance_url: "./0000/"
-    registration_url: "https://example.org/registration"
-    sort_key: 202609
-
-  - slug: "2505"
-    label: "May 2025"
-    status: previous
-    visible: true
-    show_in_hero: false
-    instance_url: "./2505/"
+    instance_url: "./2709/"
     registration_url: ""
-    sort_key: 202505
-
-  - slug: "2411"
-    label: "November 2024"
-    status: previous
-    visible: false
-    show_in_hero: false
-    instance_url: "./2411/"
-    registration_url: ""
-    sort_key: 202411
+    sort_key: 202709
