@@ -86,7 +86,7 @@ instances:
 
   - slug: "2609"
     label: "September 2026"
-    status: previous
+    status: current
     visible: true
     show_in_hero: true
     instance_url: "./2609/"
@@ -94,11 +94,11 @@ instances:
     sort_key: 202609
 
 
-  - slug: "2709"
-    label: "September 2027"
-    status: current
+  - slug: "0000"
+    label: "September 2024"
+    status: previous
     visible: true
     show_in_hero: true
-    instance_url: "./2709/"
+    instance_url: "./0000/"
     registration_url: ""
-    sort_key: 202709
+    sort_key: 202409

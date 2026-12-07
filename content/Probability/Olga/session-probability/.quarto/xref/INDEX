@@ -1,0 +1,23 @@
+{
+  "index.qmd": {
+    "index.html": "a417958c"
+  },
+  "pr-models.qmd": {
+    "pr-models.html": "7cf82bbc"
+  },
+  "01-why-do-we-care-about-pr.qmd": {
+    "01-why-do-we-care-about-pr.html": "c6538c09"
+  },
+  "02-describing-uncertain-obs.qmd": {
+    "02-describing-uncertain-obs.html": "7c3befe2"
+  },
+  "03-describing-outcomes-with-pr-models.qmd": {
+    "03-describing-outcomes-with-pr-models.html": "ab1c1886"
+  },
+  "04-repeat-the-sampling.qmd": {
+    "04-repeat-the-sampling.html": "d0216613"
+  },
+  "05-describing-precision.qmd": {
+    "05-describing-precision.html": "93ecbdd2"
+  }
+}

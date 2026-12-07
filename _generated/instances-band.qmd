@@ -3,6 +3,6 @@ All training instances
 :::
 
 ::: {.instance-grid .instance-grid--band}
-- [September 2027](<./2709/>){.instance-pill .instance-pill--current}
-- [September 2026](<./2609/>){.instance-pill}
+- [September 2026](<./2609/>){.instance-pill .instance-pill--current}
+- [September 2024](<./0000/>){.instance-pill}
 :::

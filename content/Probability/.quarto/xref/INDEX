@@ -1,0 +1,44 @@
+{
+  "index.qmd": {
+    "index.html": "7b6177fe"
+  },
+  "prob_04sample.qmd": {
+    "prob_04sample.html": "816e1dfd"
+  },
+  "prob_01intro.qmd": {
+    "prob_01intro.html": "a977b44d"
+  },
+  "prob_02discrv.qmd": {
+    "prob_02discrv.html": "7522c802"
+  },
+  "prob_exr1_discrv_solutions.qmd": {
+    "prob_exr1_discrv_solutions.html": "6971aeec"
+  },
+  "prob_03contrv.qmd": {
+    "prob_03contrv.html": "f94a86d6"
+  },
+  "prob_exr2_contrv_solutions.qmd": {
+    "prob_exr2_contrv_solutions.html": "6f82d368"
+  },
+  "references.qmd": {
+    "references.html": "2f4617b8"
+  },
+  "01-why-do-we-care-about-pr.qmd": {
+    "01-why-do-we-care-about-pr.html": "8b54d79e"
+  },
+  "02-describing-uncertain-obs.qmd": {
+    "02-describing-uncertain-obs.html": "c0a76434"
+  },
+  "03-describing-outcomes-with-pr-models.qmd": {
+    "03-describing-outcomes-with-pr-models.html": "52e7513c"
+  },
+  "04-repeat-the-sampling.qmd": {
+    "04-repeat-the-sampling.html": "f9733d4e"
+  },
+  "05-describing-precision.qmd": {
+    "05-describing-precision.html": "e015e359"
+  },
+  "06-exercises.qmd": {
+    "06-exercises.html": "fd49c8b4"
+  }
+}
