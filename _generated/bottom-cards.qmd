@@ -8,8 +8,9 @@
 </div>
 
 :::{.people-list}
-- Firstname1 Lastname1
-- Firstname2 Lastname2
+- Olga Dethlefsen
+- Eva Freyhult
+- Payam Emami
 :::
 :::
 
@@ -22,8 +23,8 @@
 </div>
 
 :::{.people-list}
-- Firstname3 Lastname3
-- Firstname4 Lastname4
+- Mun-Gwan Hong
+- Miguel Redondo
 :::
 :::
 :::

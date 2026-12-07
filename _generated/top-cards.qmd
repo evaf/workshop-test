@@ -8,11 +8,7 @@
 </div>
 
 :::{.card-copy}
-Description of the content of the training.
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer pharetra vehicula est non feugiat. Maecenas nec cursus eros, at consectetur enim. Ut tincidunt eros ipsum, ut tempor tortor eleifend eu.
-
-Aliquam hendrerit dui tristique felis faucibus semper. Integer placerat, mauris id tempus ultricies, felis magna ultricies risus, nec ullamcorper nisi justo ut mi. Duis scelerisque molestie sollicitudin.
+This national course is open to PhD students, postdocs, and staff in the life sciences who need biostatistical skills in their research. Using real research examples, the course introduces core ideas of statistical inference and guides participants through widely used methods such as hypothesis testing, regression, mixed-effects models for repeated or hierarchical data, and survival analysis. The course is suitable both for those with limited prior training and for researchers already applying statistical methods who want a stronger conceptual foundation to confidently choose, apply, and interpret statistical analyses in their own work.
 :::
 :::
 
@@ -40,10 +36,11 @@ Aliquam hendrerit dui tristique felis faucibus semper. Integer placerat, mauris 
 </div>
 
 :::{.card-copy}
-- Keyword 1
-- Keyword 2
-- Keyword 3
-- Keyword 4
+- probability
+- hypothesis testing
+- Sampling
+- linear regression
+- survival
 :::
 :::
 
@@ -56,10 +53,13 @@ Aliquam hendrerit dui tristique felis faucibus semper. Integer placerat, mauris 
 </div>
 
 :::{.card-copy}
-- Topic 1
-- Topic 2
-- Topic 3
-- Topic 4
+- Probability, sampling, and distributions for biological data
+- Sampling variability and resampling
+- Confidence intervals and hypothesis testing
+- Linear models for continuous outcomes
+- Generalized linear models for binary and count data
+- Mixed-effects models for repeated or hierarchical data,
+- Survival analysis and time-to-event data
 :::
 :::
 :::

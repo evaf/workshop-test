@@ -111,9 +111,11 @@ landing page architecture, validation, generated files and deployment.
 
 | Name | Role | Author | ORCID | Affiliation |
 |------|------|--------|-------|-------------|
-| Ineke Luijten | Founder | Yes | [0000-0001-5768-275X](https://orcid.org/0000-0001-5768-275X) | SciLifeLab Training Hub |
-| Nina Norgren | Founder | Yes | [0000-0002-3823-1555](https://orcid.org/0000-0002-3823-1555) | SciLifeLab Training Hub |
-| Dimitris Panouris | Founder | Yes | [0009-0005-2282-2982](https://orcid.org/0009-0005-2282-2982) | SciLifeLab Training Hub |
+| Olga Dethlefsen | Founder | Yes |  | NBIS |
+| Eva Freyhult | Founder | Yes |  | NBIS |
+| Payam Emami | Founder | Yes |  | NBIS |
+| Mun-Gwan Hong | Contributor | Yes |  | NBIS |
+| Miguel Redondo | Contributor | Yes |  | NBIS |
 
 Only authors are credited in the [citation](#citation), and as creators on Zenodo.
 <!-- /generated:contributors -->
@@ -138,9 +140,9 @@ with the template, not to the template itself.
 <!-- generated:citation -->
 ## Citation
 
-If you use this software, please cite it as:
+If you use these materials, please cite them as:
 
-> Luijten, I.; Norgren, N.; Panouris, D. SciLifeLab Training Webpage Template. Version 1.0.0-alpha. https://scilifelab-training.github.io/scilifelab-training-template/
+> Dethlefsen, O.; Freyhult, E.; Emami, P.; Hong, M.; Redondo, M. Statistical Methods for Life Sciences. https://evaf.github.io/workshop-test/
 
 Citation metadata is available in [CITATION.cff](CITATION.cff).
 <!-- /generated:citation -->

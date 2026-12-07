@@ -54,40 +54,51 @@ team:
     # Founders
     # --------------------------------------------------
 
-    - given_names: "Firstname1"
-      family_names: "Lastname1"
+    - given_names: "Olga"
+      family_names: "Dethlefsen"
       roles:
         - Founder
-      affiliation: "Institution or organisation"
+      affiliation: "NBIS"
       orcid: ""
-      email: ""
+      email: "edu.ml-biostats@nbis.se"
       course_contact: false
       citation_author: true
 
-    - given_names: "Firstname2"
-      family_names: "Lastname2"
+    - given_names: "Eva"
+      family_names: "Freyhult"
       roles:
         - Founder
-      affiliation: "Institution or organisation"
+      affiliation: "NBIS"
+      email: "edu.ml-biostats@nbis.se"
       orcid: ""
+      course_contact: true
+      citation_author: true
+
+    - given_names: "Payam"
+      family_names: "Emami"
+      roles:
+        - Founder
+      affiliation: "NBIS"
+      orcid: ""
+      course_contact: false
       citation_author: true
 
     # --------------------------------------------------
     # Contributors
     # --------------------------------------------------
 
-    - given_names: "Firstname3"
-      family_names: "Lastname3"
+    - given_names: "Mun-Gwan"
+      family_names: "Hong"
       roles:
         - Contributor
-      affiliation: "Institution or organisation"
+      affiliation: "NBIS"
       orcid: ""
       citation_author: true
 
-    - given_names: "Firstname4"
-      family_names: "Lastname4"
+    - given_names: "Miguel"
+      family_names: "Redondo"
       roles:
         - Contributor
-      affiliation: "Institution or organisation"
+      affiliation: "NBIS"
       orcid: ""
       citation_author: true

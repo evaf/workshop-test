@@ -1,41 +1,42 @@
 {
-  "title": "SciLifeLab Training Webpage Template",
-  "upload_type": "software",
-  "description": "<p>A Quarto-based template for creating, publishing and maintaining FAIR, reusable training websites with GitHub Pages. A landing page lists all instances of a training, and each training instance has its own website with an overview, schedule, content pages, syllabus and information pages, generated from structured data files.</p>\n<p>Website: <a href=\"https://scilifelab-training.github.io/scilifelab-training-template/\">https://scilifelab-training.github.io/scilifelab-training-template/</a></p>",
+  "title": "Statistical Methods for Life Sciences",
+  "upload_type": "lesson",
+  "description": "<p>This national course is open to PhD students, postdocs, and staff in the life sciences who need biostatistical skills in their research. Using real research examples, the course introduces core ideas of statistical inference and guides participants through widely used methods such as hypothesis testing, regression, mixed-effects models for repeated or hierarchical data, and survival analysis. The course is suitable both for those with limited prior training and for researchers already applying statistical methods who want a stronger conceptual foundation to confidently choose, apply, and interpret statistical analyses in their own work.</p>\n<p>Training website: <a href=\"https://evaf.github.io/workshop-test/\">https://evaf.github.io/workshop-test/</a></p>",
   "creators": [
     {
-      "name": "Luijten, Ineke",
-      "affiliation": "SciLifeLab Training Hub",
-      "orcid": "0000-0001-5768-275X"
+      "name": "Dethlefsen, Olga",
+      "affiliation": "NBIS"
     },
     {
-      "name": "Norgren, Nina",
-      "affiliation": "SciLifeLab Training Hub",
-      "orcid": "0000-0002-3823-1555"
+      "name": "Freyhult, Eva",
+      "affiliation": "NBIS"
     },
     {
-      "name": "Panouris, Dimitris",
-      "affiliation": "SciLifeLab Training Hub",
-      "orcid": "0009-0005-2282-2982"
+      "name": "Emami, Payam",
+      "affiliation": "NBIS"
+    },
+    {
+      "name": "Hong, Mun-Gwan",
+      "affiliation": "NBIS"
+    },
+    {
+      "name": "Redondo, Miguel",
+      "affiliation": "NBIS"
     }
   ],
   "keywords": [
-    "training",
-    "training materials",
-    "course website",
-    "template",
-    "Quarto",
-    "GitHub Pages",
-    "FAIR",
-    "open educational resources"
+    "probability",
+    "hypothesis testing",
+    "Sampling",
+    "linear regression",
+    "survival"
   ],
   "license": "cc-by-4.0",
   "access_right": "open",
-  "version": "1.0.0-alpha",
   "language": "eng",
   "related_identifiers": [
     {
-      "identifier": "https://scilifelab-training.github.io/scilifelab-training-template/",
+      "identifier": "https://evaf.github.io/workshop-test/",
       "relation": "isSupplementedBy",
       "resource_type": "other"
     }

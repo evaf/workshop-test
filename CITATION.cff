@@ -1,32 +1,36 @@
-# This file is generated automatically from the data files in _template/. Do not edit it by hand: edit the data files instead.
+# This file is generated automatically from the data files in data/. Do not edit it by hand: edit the data files instead.
 # Validate with: cffconvert --validate
 cff-version: 1.2.0
-message: If you use this software, please cite it as below.
-title: SciLifeLab Training Webpage Template
-abstract: A Quarto-based template for creating, publishing and maintaining FAIR, reusable training websites with GitHub Pages. A landing page lists all instances of a training, and each training instance has its own website with an overview, schedule, content pages, syllabus and information pages, generated from structured data files.
+message: If you use or reuse these training materials, please cite them as below.
+title: Statistical Methods for Life Sciences
+abstract: This national course is open to PhD students, postdocs, and staff in the life sciences who need biostatistical skills in their research. Using real research examples, the course introduces core ideas of statistical inference and guides participants through widely used methods such as hypothesis testing, regression, mixed-effects models for repeated or hierarchical data, and survival analysis. The course is suitable both for those with limited prior training and for researchers already applying statistical methods who want a stronger conceptual foundation to confidently choose, apply, and interpret statistical analyses in their own work.
 authors:
-- family-names: Luijten
-  given-names: Ineke
-  affiliation: SciLifeLab Training Hub
-  orcid: https://orcid.org/0000-0001-5768-275X
-- family-names: Norgren
-  given-names: Nina
-  affiliation: SciLifeLab Training Hub
-  orcid: https://orcid.org/0000-0002-3823-1555
-- family-names: Panouris
-  given-names: Dimitris
-  affiliation: SciLifeLab Training Hub
-  orcid: https://orcid.org/0009-0005-2282-2982
+- family-names: Dethlefsen
+  given-names: Olga
+  affiliation: NBIS
+- family-names: Freyhult
+  given-names: Eva
+  affiliation: NBIS
+- family-names: Emami
+  given-names: Payam
+  affiliation: NBIS
+- family-names: Hong
+  given-names: Mun-Gwan
+  affiliation: NBIS
+- family-names: Redondo
+  given-names: Miguel
+  affiliation: NBIS
+contact:
+- family-names: Freyhult
+  given-names: Eva
+  affiliation: NBIS
+  email: edu.ml-biostats@nbis.se
 keywords:
-- training
-- training materials
-- course website
-- template
-- Quarto
-- GitHub Pages
-- FAIR
-- open educational resources
+- probability
+- hypothesis testing
+- Sampling
+- linear regression
+- survival
 license: CC-BY-4.0
-url: https://scilifelab-training.github.io/scilifelab-training-template/
-repository-code: https://github.com/SciLifeLab-Training/scilifelab-training-template
-version: 1.0.0-alpha
+url: https://evaf.github.io/workshop-test/
+repository-code: https://github.com/evaf/workshop-test

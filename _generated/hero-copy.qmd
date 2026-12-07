@@ -1,7 +1,3 @@
 :::{.hero__title}
-Training title
-:::
-
-:::{.hero__subtitle}
-Training subtitle
+Statistical Methods for Life Sciences
 :::
