@@ -1,6 +1,6 @@
 ---
-subtitle: "Statistical Methods for Life Sciences"
-
+title: "Statistical Methods for Life Sciences"
+subtitle: "HT2026"
 format:
   html:
     toc: true
