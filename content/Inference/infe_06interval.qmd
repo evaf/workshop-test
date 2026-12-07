@@ -1,5 +1,7 @@
 ---
+title: "Point and interval estimates"
 editor: source
+order: 6
 ---
 
 # Point and interval estimates {#sec-estimates}

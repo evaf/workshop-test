@@ -1,6 +1,7 @@
 ---
 title: "Rank-based tests"
 editor: source
+order: 4
 ---
 
 # Rank-based tests

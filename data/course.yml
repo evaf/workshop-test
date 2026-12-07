@@ -75,9 +75,9 @@ course:
   #
   # Basic information about the training.
 
-  title: "Training title"
+  title: "Statistical Inference for Life Sciences"
   subtitle: "Short subtitle describing the training."
-  description: >
+  description: 
     Provide a short description of the training, including its main
     topic, purpose, or focus.
 
@@ -95,24 +95,23 @@ course:
   #
   # Replace the placeholder dates with the actual training dates.
   # Dates must use ISO format: YYYY-MM-DD.
-  start_date: "2026-01-01"
-  end_date: "2026-01-02"
+  start_date: "2026-09-07"
+  end_date: "2026-09-11"
 
-  duration: "Number of days"
-  mode: "Online / In-person / Hybrid"
+  duration: "5 days"
+  mode: "In-person"
   instruction:
-    - "Describe the main teaching format or activity, e.g. Self-study"
-    - "Add another teaching format or activity, e.g. Online lectures"
-    - "Add another teaching format or activity, e.g. In-person workshop"
+    - "In person workshop"
+    - "Self-study precourse materials"
     
   # Location is required. For a self-paced or online training, 
   # set location: "Online" instead of leaving it empty
-  location: "Venue name or online"
+  location: "Linnérummet, BMC, Uppsala University, Uppsala, Sweden"
 
   # The language of the training, e.g. "English" or "Swedish".
   # For other languages, use the three-letter code from
   # https://iso639-3.sil.org (e.g. "ita" for Italian).
-  language: "Language the training is provided in"
+  language: "English"
 
   # --------------------------------------------------
   # Educational information
@@ -123,7 +122,7 @@ course:
   # should learn from the training.
 
   target_audience: "Describe the intended participant group"
-  expertise_level: "Beginner / Intermediate / Advanced"
+  expertise_level: "Beginner"
 
   prerequisites:
     knowledge:

@@ -2,25 +2,25 @@
 # Validate with: cffconvert --validate
 cff-version: 1.2.0
 message: If you use or reuse these training materials, please cite them as below.
-title: Training title
+title: Statistical Inference for Life Sciences
 abstract: Provide a short description of the training, including its main topic, purpose, or focus.
 authors:
-- family-names: Lastname1
-  given-names: Firstname1
-  affiliation: Institution or organisation
+- family-names: Freyhult
+  given-names: Eva
+  affiliation: NBIS
   orcid: https://orcid.org/0000-0000-0000-0000
-- family-names: Lastname2
-  given-names: Firstname2
-  affiliation: Institution or organisation
-- family-names: Lastname3
-  given-names: Firstname3
-  affiliation: Institution or organisation
+- family-names: Dethlefsen
+  given-names: Olga
+  affiliation: NBIS
+- family-names: Emami
+  given-names: Payam
+  affiliation: NBIS
 contact:
-- family-names: Lastname1
-  given-names: Firstname1
-  affiliation: Institution or organisation
+- family-names: Freyhult
+  given-names: Eva
+  affiliation: NBIS
   orcid: https://orcid.org/0000-0000-0000-0000
-  email: training.lead@example.org
+  email: eva.freyhult@nbis.se; edu.ml-biostats@nbis.se
 keywords:
 - Keyword 1
 - Keyword 2

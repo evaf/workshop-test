@@ -85,160 +85,234 @@ events:
   # DAY 1
   # ------------------------------------------------------------------
 
-  - title: "How to structure a page"
-    type: lecture
+  - title: "Welcome session"
+    type: welcome
     group: "Day 1"
-    start: 2026-09-30T09:00
-    end: 2026-09-30T09:45
-    location: "SciLifeLab Solna"
+    start: 2026-09-07T09:00
+    end: 2026-09-07T10:00
+    location: "Linnérummet, Uppsala"
     people:
-      - Jane Doe
+      - "Olga Dethlefsen"
+      - "Eva Freyhult"
     content: content/module-1/introduction.qmd
 
-  - title: "Headings and text"
+  - title: "Probability and distributions"
     type: lecture
     group: "Day 1"
-    start: 2026-09-30T10:00
-    end: 2026-09-30T11:00
-    location: "Lecture Hall A"
+    start: 2026-09-07T10:15
+    end: 2026-09-07T12:00
+    location: "Linnérummet, Uppsala"
     people:
-      - John Smith
-    content: content/module-1/headings-and-text.qmd
-
-  - title: "Coffee Break"
-    type: break
-    group: "Day 1"
-    start: 2026-09-30T11:00
-    end: 2026-09-30T11:30
-    location: ""
-    people: []
-    content: ""
-
-  - title: "Lists and tables"
-    type: practical
-    group: "Day 1"
-    start: 2026-09-30T11:30
-    end: 2026-09-30T13:00
-    location: "Computer Lab"
-    people:
-      - Jane Doe
-      - Alex Johnson
-    content: content/module-1/lists-and-tables.qmd
+      - "Olga Dethlefsen"
 
   - title: "Lunch"
     type: break
     group: "Day 1"
-    start: 2026-09-30T13:00
-    end: 2026-09-30T14:00
-    location: "SciLifeLab Café"
-    people: []
-    content: ""
+    start: 2026-09-07T12:00
+    end: 2026-09-07T13:00
+    location: "Bikupan, Uppsala"
+    people: ""
 
-  - title: "Other content elements"
-    type: discussion
+  - title: "Statistical inference I"
+    type: lecture
     group: "Day 1"
-    start: 2026-09-30T14:00
-    end: 2026-09-30T15:00
-    location: "Seminar Room 2"
+    start: 2026-09-07T13:00
+    end: 2026-09-07T16:00
+    location: "Linnérummet, Uppsala"
     people:
-      - John Smith
-    content: content/module-1/other-content-elements.qmd
+      - "Eva Freyhult"
 
+  - title: "Daily challenge 1"
+    type: challenge
+    group: "Day 1"
+    start: 2026-09-07T16:00
+    end: 2026-09-07T17:00
+    location: "Linnérummet, Uppsala"
+    people: ""
 
   # ------------------------------------------------------------------
   # DAY 2
   # ------------------------------------------------------------------
 
-  - title: "How to highlight information"
-    type: lecture
-    group: "Day 2"
-    start: 2026-10-01T09:00
-    end: 2026-10-01T10:30
-    location: "Lecture Hall A"
-    people:
-      - Maria Andersson
-    content: content/module-2/introduction.qmd
-
-  - title: "Callout boxes"
-    type: practical
-    group: "Day 2"
-    start: 2026-10-01T10:45
-    end: 2026-10-01T12:30
-    location: "Computer Lab"
-    people:
-      - Maria Andersson
-      - Alex Johnson
-    content: content/module-2/callout-boxes.qmd
-
-  - title: "Collapsible callout boxes"
+  - title: "Group discussion: recap of the previous day"
     type: discussion
     group: "Day 2"
-    start: 2026-10-01T14:00
-    end: 2026-10-01T15:00
-    location: "Auditorium"
+    start: 2026-09-08T09:00
+    end: 2026-09-08T09:45
+    location: "Linnérummet, Uppsala"
+    people: ""
+    
+  - title: "Introduction to linear models"
+    type: lecture
+    group: "Day 2"
+    start: 2026-09-08T09:45
+    end: 2026-09-08T12:00
+    location: "Linnérummet, Uppsala"
     people:
-      - Sarah Wilson
-    content: content/module-2/collapsible-boxes.qmd
+      - "Olga Dethlefsen"
 
+  - title: "Lunch"
+    type: break
+    group: "Day 2"
+    start: 2026-09-08T12:00
+    end: 2026-09-08T13:00
+    location: "Bikupan, Uppsala"
+    people: ""
+
+  - title: "Statistical inference II"
+    type: lecture
+    group: "Day 2"
+    start: 2026-09-08T13:00
+    end: 2026-09-08T16:00
+    location: "Linnérummet, Uppsala"
+    people:
+      - Eva Freyhult
+
+  - title: "Daily challenge 2"
+    type: challenge
+    group: "Day 2"
+    start: 2026-09-08T16:00
+    end: 2026-09-08T17:00
+    location: "Linnérummet, Uppsala"
+    people: ""
 
   # ------------------------------------------------------------------
   # DAY 3
   # ------------------------------------------------------------------
 
-  - title: "How to add media and interactive elements"
-    type: group-work
+  - title: "Group discussion: recap of the previous day"
+    type: discussion
     group: "Day 3"
-    start: 2026-10-02T09:00
-    end: 2026-10-02T12:00
-    location: ""
-    people: []
-    content: content/module-3/introduction.qmd
+    start: 2026-09-09T09:00
+    end: 2026-09-09T09:45
+    location: "Linnérummet, Uppsala"
+    people: ""
 
-  - title: "Links"
-    type: presentation
+  - title: "GLMs and common modelling situations"
+    type: lecture
     group: "Day 3"
-    start: 2026-10-02T13:00
-    end: 2026-10-02T15:30
-    location: "Auditorium"
+    start: 2026-09-09T09:45
+    end: 2026-09-09T12:00
+    location: "Linnérummet, Uppsala"
     people:
-      - Jane Doe
-    content: content/module-3/links.qmd
+      - "Olga Dethlefsen"
 
+  - title: "Lunch"
+    type: break
+    group: "Day 3"
+    start: 2026-09-09T12:00
+    end: 2026-09-09T13:00
+    location: "Bikupan, Uppsala"
+    people: ""
+    
+  - title: "Mixed-effects models for repeated or hierarchical data"
+    type: lecture
+    group: "Day 3"
+    start: 2026-09-09T13:00
+    end: 2026-09-09T16:00
+    location: "Linnérummet, Uppsala"
+    people:
+      - "Eva Freyhult"
+
+  - title: "Daily challenge 3"
+    type: challenge
+    group: "Day 3"
+    start: 2026-09-09T16:00
+    end: 2026-09-09T17:00
+    location: "Linnérummet, Uppsala"
+    people: ""
 
   # ------------------------------------------------------------------
-  # LATER IN THE FUTURE
+  # DAY 4
   # ------------------------------------------------------------------
 
-  - title: "Images, presentations and videos"
-    type: workshop
+  - title: "Group discussion: recap of the previous day"
+    type: discussion
     group: "Day 4"
-    start: 2026-11-01T10:00
-    end: 2026-11-01T12:00
-    location: "Online"
-    people:
-      - John Smith
-    content: content/module-3/images-presentations-videos.qmd
+    start: 2026-09-10T09:00
+    end: 2026-09-10T09:45
+    location: "Linnérummet, Uppsala"
+    people: ""
 
-  - title: "Course Assessment"
-    type: assessment
+  - title: "Survival analysis and time-to-event data"
+    type: lecture
     group: "Day 4"
-    start: 2026-11-01T13:00
-    end: 2026-11-01T15:00
-    location: "Online"
-    people: []
-    content: ""
-
-  # ------------------------------------------------------------------
-  # FINAL MEETING
-  # ------------------------------------------------------------------
-
-  - title: "Final Course Meeting"
-    type: consultation
-    group: "Follow up"
-    start: 2026-12-03T14:00
-    end: 2026-12-03T15:00
-    location: "SciLifeLab Solna"
+    start: 2026-09-10T09:45
+    end: 2026-09-10T12:00
+    location: "Linnérummet, Uppsala"
     people:
-      - Jane Doe
-      - Maria Andersson
-    content: ""
+      - "Eva Freyhult"
+
+  - title: "Lunch"
+    type: break
+    group: "Day 4"
+    start: 2026-09-10T12:00
+    end: 2026-09-10T13:00
+    location: "Bikupan, Uppsala"
+    people: ""
+
+  - title: "Multivariate methods: PCA"
+    type: lecture
+    group: "Day 4"
+    start: 2026-09-10T13:00
+    end: 2026-09-10T16:00
+    location: "Linnérummet, Uppsala"
+    people:
+      - Payam Emami
+
+  - title: "Daily challenge 4"
+    type: challenge
+    group: "Day 4"
+    start: 2026-09-10T16:00
+    end: 2026-09-10T17:00
+    location: "Linnérummet, Uppsala"
+    people: ""
+
+  # ------------------------------------------------------------------
+  # DAY 5
+  # ------------------------------------------------------------------
+
+  - title: "Group discussion: recap of the previous day"
+    type: discussion
+    group: "Day 5"
+    start: 2026-09-11T09:00
+    end: 2026-09-11T09:45
+    location: "Linnérummet, Uppsala"
+    people: ""
+
+  - title: "Clustering"
+    type: lecture
+    group: "Day 5"
+    start: 2026-09-11T09:45
+    end: 2026-09-11T12:00
+    location: "Linnérummet, Uppsala"
+    people:
+      - Payam
+
+  - title: "Lunch"
+    type: break
+    group: "Day 5"
+    start: 2026-09-11T12:00
+    end: 2026-09-11T13:00
+    location: "Bikupan, Uppsala"
+    people: ""
+
+  - title: "From Linear Models to Machine Learning"
+    type: lecture
+    group: "Day 5"
+    start: 2026-09-11T13:00
+    end: 2026-09-11T15:00
+    location: "Linnérummet, Uppsala"
+    people:
+      - Olga
+
+  - title: "Wrap-up and course feedback"
+    type: wrap-up
+    group: "Day 5"
+    start: 2026-09-11T15:00
+    end: 2026-09-11T17:00
+    location: "Linnérummet, Uppsala"
+    people:
+      - Eva
+      - Olga
+      - Payam

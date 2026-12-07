@@ -355,6 +355,10 @@ content:
       label: "Probability"
       title: "Probability theory"
 
+    - id: Inference
+      label: "Inference"
+      title: "Statistical inference"
+
     - id: module-1
       label: "Module 1"
       title: "How to structure a page"

@@ -1,5 +1,7 @@
 ---
+title: "Hypothesis testing using resampling"
 editor: source
+order: 2
 ---
 
 # Hypothesis testing using resampling

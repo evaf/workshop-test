@@ -1,25 +1,25 @@
 {
-  "title": "Training title",
+  "title": "Statistical Inference for Life Sciences",
   "upload_type": "lesson",
-  "description": "<p>Provide a short description of the training, including its main topic, purpose, or focus.</p>\n<p>Training dates: 2026-01-01 – 2026-01-02.</p>\n<p>Training website: <a href=\"https://evaf.github.io/workshop-test/2609/\">https://evaf.github.io/workshop-test/2609/</a></p>\n<p>Funded by: Name of funding organisation.</p>",
+  "description": "<p>Provide a short description of the training, including its main topic, purpose, or focus.</p>\n<p>Training dates: 2026-09-07 – 2026-09-11.</p>\n<p>Training website: <a href=\"https://evaf.github.io/workshop-test/2609/\">https://evaf.github.io/workshop-test/2609/</a></p>\n<p>Funded by: Name of funding organisation.</p>",
   "creators": [
     {
-      "name": "Lastname1, Firstname1",
-      "affiliation": "Institution or organisation",
+      "name": "Freyhult, Eva",
+      "affiliation": "NBIS",
       "orcid": "0000-0000-0000-0000"
     },
     {
-      "name": "Lastname2, Firstname2",
-      "affiliation": "Institution or organisation"
+      "name": "Dethlefsen, Olga",
+      "affiliation": "NBIS"
     },
     {
-      "name": "Lastname3, Firstname3",
-      "affiliation": "Institution or organisation"
+      "name": "Emami, Payam",
+      "affiliation": "NBIS"
     }
   ],
   "contributors": [
     {
-      "name": "Lastname4, Firstname4",
+      "name": "Hong, Mun-Gwan",
       "affiliation": "Institution or organisation",
       "orcid": "0000-0000-0000-0000",
       "type": "ProjectMember"
@@ -38,6 +38,7 @@
   "license": "cc-by-4.0",
   "access_right": "open",
   "version": "2609",
+  "language": "eng",
   "related_identifiers": [
     {
       "identifier": "https://evaf.github.io/workshop-test/2609/",

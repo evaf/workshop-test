@@ -1,5 +1,7 @@
 ---
+title: "Analysis of variance (ANOVA)"
 format: html
+order: 7
 ---
 
 ```{r setup, include=FALSE}

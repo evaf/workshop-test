@@ -93,13 +93,14 @@ team:
     # preview, followed by instructors if fewer than two
     # training leads are available.
 
-    - given_names: "Firstname1"
-      family_names: "Lastname1"
+    - given_names: "Eva"
+      family_names: "Freyhult"
       roles:
         - Training lead
-      job_title: "Job Title"
-      affiliation: "Institution or organisation"
-      email: "training.lead@example.org"
+        - Instructor
+      job_title: "Bioinformatician"
+      affiliation: "NBIS"
+      email: "eva.freyhult@nbis.se; edu.ml-biostats@nbis.se"
       # Set course_contact to true if participants should be able to identify this person as a course contact.
       course_contact: true
       bio: >
@@ -114,13 +115,14 @@ team:
       citation_author: true
 
     # Add another training lead if applicable.
-    - given_names: "Firstname2"
-      family_names: "Lastname2"
+    - given_names: "Olga"
+      family_names: "Dethlefsen"
       roles:
         - Training lead
-      job_title: "Job Title"
-      affiliation: "Institution or organisation"
-      email: ""
+        - Instructor
+      job_title: "Bioinformatician"
+      affiliation: "NBIS"
+      email: "olga.dethlefsen@nbis.se"
       course_contact: false
       bio: >
         Provide a 1-to-2-sentence biography describing this person's
@@ -142,13 +144,13 @@ team:
     # Use the role "Instructor" to place a person in the
     # instructor section of the full Team page.
 
-    - given_names: "Firstname3"
-      family_names: "Lastname3"
+    - given_names: "Payam"
+      family_names: "Emami"
       roles:
         - Instructor
-      job_title: "Job Title"
-      affiliation: "Institution or organisation"
-      email: "instructor@example.org"
+      job_title: "Bioinformatician"
+      affiliation: "NBIS"
+      email: "payam.emami@nbis.se"
       course_contact: false
       bio: >
         Provide a 1-to-2-sentence biography describing this person's
@@ -173,8 +175,8 @@ team:
     # Use the role "Contributor" to place a person in the
     # contributor section of the full Team page.
 
-    - given_names: "Firstname4"
-      family_names: "Lastname4"
+    - given_names: "Mun-Gwan"
+      family_names: "Hong"
       roles:
         - Contributor
       job_title: "Job Title"

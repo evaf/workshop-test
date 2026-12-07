@@ -1,5 +1,7 @@
 ---
+title: "Parametric tests"
 editor: source
+order: 3
 ---
 
 # Parametric tests

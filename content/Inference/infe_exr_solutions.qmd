@@ -1,5 +1,7 @@
 ---
+title: "Exercises: Statistical inference"
 editor: source
+order: 8
 ---
 
 # Exercises: Statistical inference

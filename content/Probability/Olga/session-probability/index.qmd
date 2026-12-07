@@ -1,9 +1,0 @@
----
-title: "Probability: understanding variation in experiments"
-subtitle: "Statistical Methods for Life Sciences"
-format:
-  html:
-    toc: true
-    number-sections: true
----
-

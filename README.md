@@ -1,5 +1,5 @@
 <!-- generated:header -->
-# Training title
+# Statistical Inference for Life Sciences
 
 [![Licence](https://img.shields.io/badge/licence-CC_BY_4.0-blue)](https://creativecommons.org/licenses/by/4.0/)
 
@@ -15,15 +15,15 @@ This repository contains the website and teaching materials for **Statistical Me
 <!-- generated:course-information -->
 ## Training information
 
-- **Website:** <https://your-organisation.github.io/your-repository/2505/>
-- **Dates:** 2026-01-01 – 2026-01-02
-- **Duration:** Number of days
-- **Mode:** Online / In-person / Hybrid
-- **Location:** Venue name or online
+- **Website:** <https://evaf.github.io/workshop-test/2609/>
+- **Dates:** 2026-09-07 – 2026-09-11
+- **Duration:** 5 days
+- **Mode:** In-person
+- **Location:** Linnérummet, BMC, Uppsala University, Uppsala, Sweden
 - **Target audience:** Describe the intended participant group
-- **Expertise level:** Beginner / Intermediate / Advanced
-- **Language:** Language the training is provided in
-- **Version:** 2505
+- **Expertise level:** Beginner
+- **Language:** English
+- **Version:** 2609
 <!-- /generated:course-information -->
 
 <!-- generated:learning-outcomes -->
@@ -65,13 +65,15 @@ preparation and setup, with notes for each module.
 <!-- generated:contributors -->
 ## Contributors
 
-| Name | Role | ORCID | Affiliation |
-|------|------|-------|-------------|
-| Firstname1 Lastname1 | Training lead | [0000-0000-0000-0000](https://orcid.org/0000-0000-0000-0000) | Institution or organisation |
-| Firstname2 Lastname2 | Training lead |  | Institution or organisation |
-| Firstname3 Lastname3 | Instructor |  | Institution or organisation |
-| Firstname4 Lastname4 | Contributor | [0000-0000-0000-0000](https://orcid.org/0000-0000-0000-0000) | Institution or organisation |
-| Firstname5 Lastname5 | Contributor |  | Institution or organisation |
+| Name | Role | Author | ORCID | Affiliation |
+|------|------|--------|-------|-------------|
+| Eva Freyhult | Training lead, Instructor | Yes | [0000-0000-0000-0000](https://orcid.org/0000-0000-0000-0000) | NBIS |
+| Olga Dethlefsen | Training lead, Instructor | Yes |  | NBIS |
+| Payam Emami | Instructor | Yes |  | NBIS |
+| Mun-Gwan Hong | Contributor | No | [0000-0000-0000-0000](https://orcid.org/0000-0000-0000-0000) | Institution or organisation |
+| Firstname5 Lastname5 | Contributor | No |  | Institution or organisation |
+
+Only authors are credited in the [citation](#citation), and as creators on Zenodo. The others are listed on Zenodo as contributors.
 <!-- /generated:contributors -->
 
 
@@ -90,7 +92,7 @@ report a problem or suggest a change.
 
 If you use these materials, please cite them as:
 
-> Lastname1, F.; Lastname2, F.; Lastname3, F. Training title. Version 2505. https://your-organisation.github.io/your-repository/2505/
+> Freyhult, E.; Dethlefsen, O.; Emami, P. Statistical Inference for Life Sciences. Version 2609. https://evaf.github.io/workshop-test/2609/
 
 Citation metadata is available in [CITATION.cff](CITATION.cff).
 <!-- /generated:citation -->
