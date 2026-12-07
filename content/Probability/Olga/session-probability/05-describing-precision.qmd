@@ -1,0 +1,216 @@
+---
+title: "Describing precision"
+subtitle: "Statistical Methods for Life Sciences"
+format:
+  html:
+    toc: true
+    number-sections: true
+---
+
+## How variable is a sample mean?
+
+In the previous section, we saw that sample means vary
+between repeated studies. The **standard error (SE)**
+quantifies this variation.
+
+- **Standard deviation (SD):** how much individual heights vary.
+- **Standard error (SE) of the mean:** how much sample means vary across repeated samples of the same size.
+
+SE is the SD of the mean's sampling distribution.
+A smaller SE means a more precise estimate of the population mean.
+
+For independent observations with common variance:
+
+$$
+\operatorname{SE}(\bar{X})=\frac{\sigma}{\sqrt{n}}.
+$$
+
+In our height model, the population SD is 7 cm:
+
+$$
+\begin{aligned}
+n=5:&\quad \operatorname{SE}(\bar{X})=\frac{7}{\sqrt{5}}
+\approx3.13\text{ cm},\\
+n=100:&\quad \operatorname{SE}(\bar{X})=\frac{7}{\sqrt{100}}
+=0.70\text{ cm}.
+\end{aligned}
+$$
+
+Increasing sample size makes the mean more precise.
+It does not reduce the biological variability among individuals.
+
+## Estimating SE from our data
+
+Usually, we do not know the population SD, $\sigma$.
+We estimate it using the sample SD, $s$ instead:
+
+$$
+\widehat{\operatorname{SE}}(\bar{X})=\frac{s}{\sqrt{n}}.
+$$
+In R, using our recorded heights:
+
+```{r}
+heights <- rnorm(20, mean = 170, sd = 7)
+
+
+
+```
+
+```{r}
+#| code-fold: show
+sd(heights) / sqrt(length(heights))
+```
+
+We can also estimate SE using bootstrapping by calculating the SD of the bootstrap means. 
+For example, using the bootstrap means from the previous section, we get:
+
+```{r}
+#| code-fold: show
+
+set.seed(2027)
+bootstrap_means <- replicate(
+  10000,
+  mean(sample(heights, size = length(heights), replace = TRUE)))
+
+sd(bootstrap_means)
+```
+
+Both estimate the sampling variability of the mean, although their numerical results need not be identical.
+
+## More measurements or more individuals?
+
+To estimate the population’s mean height, we could measure:
+
+- Five students twenty times each, or
+- 100 different students once each.
+
+Which method would give us more accurate results?
+
+::: {.callout-tip title="Solution" collapse="true"}
+
+Both methods produce 100 measurements, but they do not provide the same precision.
+
+In the formula
+
+$$
+SE=\frac{s}{\sqrt{n}},
+$$
+
+$s$ describes variation between students, and $n$ is the
+number of independent students.
+
+If the between-student SD is approximately 7 cm:
+
+- Five students: $SE\approx7/\sqrt{5}=3.13$ cm.
+- 100 students: $SE\approx7/\sqrt{100}=0.70$ cm.
+
+Repeated measurements can help us measure each person’s height
+more accurately. However, those five students might still
+happen to be unusually tall or short.
+
+**For estimating the population mean, studying 100 different
+students generally gives greater precision**, assuming
+measurements are reasonably accurate.
+
+In biological experiments, this explains why technical
+replicates do not replace independent biological replicates.
+
+:::
+
+
+## How unusual is an observed sample mean?
+
+Previously, we asked whether an individual height was unusual. 
+
+Now we ask whether a **sample mean** is unusual.
+
+Assume our normal population model with mean 170 cm
+and known SD 7 cm. For 100 independent students:
+
+$$
+\bar{X}\sim N\left(170,\frac{7^2}{100}\right).
+$$
+
+Its mean is 170 cm and its SE is 0.70 cm.
+
+Suppose we observe a sample mean of 172 cm.
+We express its distance from the assumed population mean in **SE units**, rather than individual SD units:
+
+$$
+z=\frac{\bar{x}-\mu_0}{\sigma/\sqrt{n}}
+=\frac{172-170}{0.70}\approx2.86.
+$$
+
+The observed mean is about 2.86 SE above the assumed mean.
+
+Under this model:
+
+$$
+P(\bar{X}\geq172)
+=1-\Phi\left(\frac{172-170}{0.70}\right)
+\approx0.0021.
+$$
+In R:
+
+```{r}
+pnorm(
+  172,
+  mean = 170,
+  sd = 7 / sqrt(100),
+  lower.tail = FALSE
+)
+```
+
+So a sample mean of this high among 100 independent students is unusual, with probability of about 0.2%. 
+
+In contrast, an **individual height** of 172 cm or higher
+is common under the same model. Here, we use the individual
+SD of 7 cm:
+
+$$
+P(X\geq172)
+=1-\Phi\left(\frac{172-170}{7}\right)
+\approx0.3875=38.75\%.
+$$
+
+```{r}
+#| code-fold: show
+pnorm(172, mean = 170, sd = 7, lower.tail = FALSE)
+```
+
+The cutoff is the same, but sample means vary much less than individual heights.
+
+
+This calculation assumes the population model is correct. It does **not** give the probability that the model is correct.
+
+## Return to the two research groups
+
+Our opening example compared sample means of 172 and 175 cm.
+
+We now know that sample means vary, even when both groups
+come from the same population. How much they vary depends
+on individual variability, sample size and study design.
+
+The next question is:
+
+**Is the observed difference compatible with sampling variation,
+or does it provide evidence of a difference between populations?**
+
+This is where **statistical inference** comes in.
+In the next session, we will use hypothesis tests and
+confidence intervals to assess differences and their uncertainty.
+
+::: {.callout-important}
+## Key message
+
+SD describes variation among individuals; SE describes
+how much an estimate varies across repeated samples.
+
+More independent individuals generally give a more precise
+estimate. To judge whether a study result is unusual,
+we compare it with its expected sampling variability
+under an assumed model.
+
+This connects probability to statistical inference:
+assessing evidence and quantifying uncertainty.
+:::

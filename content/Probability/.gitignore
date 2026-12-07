@@ -1,0 +1,5 @@
+/.quarto/
+*cache
+lectures/*files
+*~
+**/*.quarto_ipynb

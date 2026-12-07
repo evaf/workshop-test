@@ -1,0 +1,1348 @@
+---
+title: "Why do we care about probability?"
+subtitle: "Statistical Methods for Life Sciences"
+format:
+  html:
+    toc: true
+    number-sections: true
+---
+
+
+```{r}
+#| label: setup
+#| include: false
+set.seed(2026)
+mu <- 172
+sigma <- 7
+```
+
+
+## Do studies give different results?
+
+Two research groups independently sample individuals from a group of PhD students taking "Statistical Methods for Life Science" course, and measure their heights. 
+
+They ended up with sample means of 172 and 175 cm respectively. 
+
+**Could this difference arise simply because they sampled different individuals?**
+
+Let's discuss:
+
+- What information would help you answer?
+- Would a difference of 3 cm be surprising if individual heights varied very little? What if they varied a lot?
+- Would your answer change if each group studied 5 individuals rather than 100?
+- If we repeated this study many times, would we always get the same sample mean?
+- What exactly is the population we want to learn about?
+- How were the students selected? Could selection systematically favour taller or shorter people?
+- Were heights measured in the same way in both groups?
+- How could we describe which sample means are common and which are unusual?
+
+::: {.callout-important}
+## Key message
+
+Different samples from the same population can give different
+results. Probability models help us describe how much sampling
+variation to expect and which results would be unusual under
+our assumptions.
+:::
+
+When discussing the question above, some of the following terms may come to mind:
+
+- Population, sample, sample size
+- Biological variability, variance, standard deviation (SD)
+- Sampling variability, statistic
+- Random variable, event, sampling distribution
+- Standard error (SE) and precision
+- Selection bias, measurement error
+- Probability model and assumptions
+
+Let’s explore how these concepts connect and how probability helps us understand variation in our results.
+
+---
+title: "Describing an uncertain observation"
+subtitle: "Statistical Methods for Life Sciences"
+format:
+  html:
+    toc: true
+    number-sections: true
+---
+
+
+```{r}
+#| label: setup
+#| include: false
+set.seed(2026)
+mu <- 172
+sigma <- 7
+```
+
+## Population, sample and random variable
+
+Suppose we want to study the heights of PhD students at a particular university.
+
+- The **population** is all PhD students at that university.
+- A **sample** is the group we select and measure, e.g. PhD students enrolled in a specific course.
+- The **sample size**, **n**, is the number selected.
+
+A **random variable** describes a numerical outcome that we do not know before making a random selection or carrying out an experiment.
+
+- For example, let X be the height of a randomly selected student. 
+- Depending on whom we select, we might observe 168, 175 or 182 cm.
+- Before selection, we use X to represent the uncertain height.
+- After measurement, we have an **observed value**, such as x = 175 cm.
+
+The variation comes from who happens to be selected — not from their height changing when we select them.
+
+The **sample space** is the set of all possible outcomes or values the random variable can take. In our example, the random variable can take any value between 0 cm and infinity: $S \in [0, \infty)$
+
+An **event** is a condition we are interested in, e.g. a selected student being taller than 180 cm: X > 180.
+
+## Probability: axioms and common rules
+
+**Axioms of probability**
+
+Probabilities lie between 0 and 1 
+
+$$0 \leq P(E) \leq 1 \text{ for any event } E \subseteq S$$
+where the $S$ is the **sample space** , a set of all possible outcomes.
+
+Something must happen: the probability that an outcome in the sample space occurs is 1.
+
+$$P(S) = 1$$
+For mutually exclusive events, the probability that either occurs equals the sum of their individual probabilities.
+
+$$P(E \cup F) = P(E) + P(F) \text{ if $E$ and $F$ are disjoint events}$$
+
+**Common rules**
+
+The **complement** of being taller than 180 cm (E) is being 180 cm or shorter (E'):
+
+$$ P(E')=1-P(E)$$
+$$ P(X\leq180)=1-P(X>180)$$
+The probability of **impossible event** is zero $$P(\emptyset)=0$$
+
+
+An event cannot be more likely than an event that contains it (**probability of a subset**). If $E \subseteq F$, then $$P(F) \geq P(E)$$
+
+
+The probability that at least one of two events occurs is the sum of their probabilities, minus the probability that both occur (**addition rule**). Let $E, F \subseteq S$ be any two events, then 
+$$P(E \cup F) = P(E) + P(F) - P(E \cap F)$$
+
+## Conditional probability
+
+Does knowing that a student uses an Android phone changes the probability they are taller than 180 cm?
+
+Let's image a hypothetical population of 100 students, in which:
+
+- 8 are taller than 180 cm.
+- 40 use Android phones; 5 of these are taller than 180 cm.
+
+$$
+P(X>180)=\frac{8}{100}=0.08
+$$
+
+$$
+P(X>180\mid\text{Android})=\frac{5}{40}=0.125
+$$
+
+The vertical bar means **“given that”**.
+
+**Conditional probability** restricts attention to a specified group, e.g. Android users. Here, knowing that the student uses Android phone increases the probability of a student being above 180 cm tall from 8% to 12.5%. This is, however, not an evidence that phone choice causes differences in height (i.e., it is an association; no causation is implied).
+
+
+In general:
+
+$$
+P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad P(B)>0.
+$$
+
+where, A ∩ B means that both conditions are satisfied.
+
+
+## Independence between observations
+
+Observations are **independent** if knowing the value of one does not change the probability distribution of the other.
+
+For independent events $A$ and $B$:
+
+$$
+P(B \mid A) = P(B),
+$$
+or equivalently,
+
+$$
+P(A \cap B) = P(A)P(B).
+$$
+
+Suppose two students are sampled independently. If 20% of the population is taller than 180 cm, knowing that the first student is taller than 180 cm does not change the probability that the second student is taller than 180 cm.
+
+$$
+P(B\mid A)=P(B)=0.20.
+$$
+
+Here, A and B refer to the first and second student, respectively, being taller than 180 cm.
+
+The probability that both exceed 180 cm is therefore:
+
+$$P(A\cap B)=P(A)P(B)=0.20\times0.20=0.04$$
+
+::: {.callout-important}
+## Key message
+
+Different samples can produce different results. Probability gives us a language for describing these uncertain outcomes and calculating how likely they are. 
+
+To use it correctly, we must specify the population, how we sample, what we measure, and the events of interest.
+:::
+
+## Exercises {.unnumbered}
+::: {#exr-terms-1}
+
+## What is random?
+
+We randomly select 10 adults from a defined population and record their BMI. The first person's BMI is 24.5.
+
+Let's model as BMI as a continuous, positive measurement.
+
+Identify:
+
+- The sample size.
+- The sample space for one BMI measurement.
+- The random variable.
+- Its observed value.
+- An example event involving BMI.
+
+:::
+
+::: {.callout-tip title="Solution" collapse="true"}
+
+- **Sample size:** $n = 10$.
+- **Sample space:** $S = [0, \infty)$ under our positive, continuous model.
+- **Random variable:** $X =$ the BMI of the first randomly selected adult.
+- **Observed value:** $x = 24.5$.
+- **Example event:** the first adult's BMI exceeds 25,
+  $E = \{X > 25\}$.
+
+:::
+
+::: {#exr-terms-2}
+
+## What can we calculate — and what is missing?
+
+Suppose 50% of adults in our hypothetical population have a BMI above 25.
+
+For an adult randomly selected from this population:
+
+- What is the probability that their BMI is 25 or less?
+- Can we calculate the probability that their BMI exceeds 30 from this information alone?
+
+:::
+
+::: {.callout-tip title="Solution" collapse="true"}
+
+By the **complement rule**:
+
+$$
+P(X\leq25)=1-P(X>25)=1-0.50=0.50.
+$$
+
+We cannot calculate $P(X>30)$ exactly from this information.
+
+Because $\{X>30\}\subseteq\{X>25\}$, we know only that:
+
+$$
+0\leq P(X>30)\leq0.50.
+$$
+
+We need more information about how BMI values are distributed above 25. This motivates our next topic:
+**probability distributions and models**.
+
+:::
+
+
+---
+title: "Describing outcomes with probability models"
+subtitle: "Statistical Methods for Life Sciences"
+format:
+  html:
+    toc: true
+    number-sections: true
+---
+
+
+```{r}
+#| label: setup
+#| include: false
+set.seed(2026)
+mu <- 170
+sigma <- 7
+```
+
+
+In the previous section’s BMI exercise, knowing that 50% of adults have a BMI above 25 was not enough to calculate the probability that a randomly selected adult has a BMI above 30.
+
+To calculate this probability, we need more information about how BMI values are distributed above 25. A probability model is one way to describe this distribution.
+
+## Probability models and probability distributions
+
+A **probability model** is a mathematical description of a random process. It specifies possible outcomes, their probabilities and the assumptions about how observations arise.
+
+A **random variable** $X$ assigns a numerical value to each outcome. Its **probability distribution** describes how probability is distributed across those values.
+
+A continuous distribution is described by a **probability density function**, $f(x)$. 
+
+While discrete distribution is described by a **probability mass function**, p(x).
+
+## A normal model for individual heights
+
+For instance, our model might assume that we independently select students from a population where heights are normally distributed with mean 170 cm and SD 7 cm. Let's see how to calculate the probability that a student is taller than 180cm.
+
+Given our model, the probability distribution of the height (X) of one randomly selected student is:
+
+$$
+X \sim N(\mu,\sigma^2),
+\qquad \mu=170,\quad \sigma=7.
+$$
+where **mean** $\mu$ and **variance** $\sigma^2$ are distribution parameters. 
+
+- **Expected value:** $E[X]=\mu$, the long-run average.
+- **Variance:** $\operatorname{Var}(X)=E[(X-\mu)^2]$, the expected squared distance from the mean.
+- **Standard deviation (SD):** $\sigma=\sqrt{\operatorname{Var}(X)}$ the square root of variance, expressed in the original units
+
+So here: 
+
+
+$$
+E[X]=170\text{ cm},
+$$
+
+$$
+\operatorname{Var}(X)
+=E[(X-\mu)^2]
+=\sigma^2
+=7^2
+=49\text{ cm}^2,
+$$
+
+$$
+\operatorname{SD}(X)
+=\sqrt{\operatorname{Var}(X)}
+=7\text{ cm}.
+$$
+
+And the **probability density function**, $f(x)$ describing distribution has a form:
+
+$$
+f(x)=
+\frac{1}{\sigma\sqrt{2\pi}}
+\exp\left[-\frac{(x-\mu)^2}{2\sigma^2}\right].
+$$
+
+
+```{r}
+#| label: fig-height-normal
+#| echo: false
+#| fig-cap: "Probability density function of the height of a student."
+#| fig-height: 4
+
+mu <- 170
+sigma <- 7
+cutoff <- 180
+
+curve(
+  dnorm(x, mean = mu, sd = sigma),
+  from = 140, to = 200,
+  xlab = "Height (cm)", ylab = "Density",
+  lwd = 2
+)
+
+xx <- seq(cutoff, 200, length.out = 300)
+
+
+curve(
+  dnorm(x, mean = mu, sd = sigma),
+  add = TRUE, lwd = 2
+)
+
+abline(v = mu, lty = 2)
+```
+
+
+For a continuous distribution, the density function $f(x)$ gives the **height of the density curve** at a particular value $x$. A higher density means that values around $x$ are relatively more common than values around points with lower density.
+
+Note that normality is a modelling assumption, not a universal property of biological measurements.
+
+## Continuous outcomes: probability is area
+
+The density itself is not a probability. For continuous variables, probabilities are represented by **areas under the density curve**.
+
+The probability that $X$ falls between $a$ and $b$ is the area under the density curve between these values:
+
+$$
+P(a < X \leq b)=\int_a^b f(x)\,dx.
+$$
+
+The integral adds up the density across the interval.
+
+The total area under the density curve is 1:
+
+$$
+\int_{-\infty}^{\infty} f(x)\,dx = 1.
+$$
+
+
+
+For example, for our height model, the probability density function (PDF) is: 
+
+$$
+f(x)=
+\frac{1}{7\sqrt{2\pi}}
+\exp\left[-\frac{(x-170)^2}{98}\right].
+$$
+
+
+The probability $P(X>180)$ is the area under the normal density curve to the right of 180, shown below:
+
+```{r}
+#| label: fig-height-tail
+#| echo: false
+#| fig-cap: "Probability density function of the height of a student. The shaded area represents the probability of height above 180 cm."
+#| fig-height: 4
+
+mu <- 170
+sigma <- 7
+cutoff <- 180
+
+curve(
+  dnorm(x, mean = mu, sd = sigma),
+  from = 140, to = 200,
+  xlab = "Height (cm)", ylab = "Density",
+  lwd = 2
+)
+
+xx <- seq(cutoff, 200, length.out = 300)
+
+polygon(
+  c(cutoff, xx, 200),
+  c(0, dnorm(xx, mean = mu, sd = sigma), 0),
+  col = "#8FC4CF", border = NA
+)
+
+curve(
+  dnorm(x, mean = mu, sd = sigma),
+  add = TRUE, lwd = 2
+)
+
+abline(v = cutoff, lty = 2)
+```
+
+In theory, we calculate this area by integration:
+
+$$
+P(X>180)=\int_{180}^{\infty}f(x)\,dx.
+$$
+
+
+
+The **cumulative distribution function (CDF)**, $F(x)$, gives the accumulated area to the left of a cutoff:
+
+$$
+F(x)=P(X\leq x)=\int_{-\infty}^{x}f(t)\,dt.
+$$
+
+```{r}
+#| label: fig-height-cdf
+#| fig-cap: "Cumulative distribution function for the height of one randomly selected student."
+
+
+x <- seq(145, 195, length.out = 500)
+
+plot(
+  x,
+  pnorm(x, mean = 170, sd = 7),
+  type = "l",
+  lwd = 2,
+  xlab = "Height (cm)",
+  ylab = "Cumulative probability",
+  main = ""
+)
+```
+
+Since total area under the density curve is 1, the probability a student being above 180 cm tall is the complement of the probability at or below 180 cm:
+
+$$
+P(X>180)=1-F(180).
+$$
+
+
+The normal CDF cannot be calculated using a simple closed-form expression. Historically, probabilities were obtained from tabulated values of the **standard normal distribution** - a normal distribution with mean 0 and SD 1. Today, we can calculate them numerically.
+
+E.g., in R `pnorm()` evaluates the normal CDF directly, and for our model with mean 170 cm and SD 7 cm:
+
+```{r}
+#| code-fold: show
+pnorm(180, mean = 170, sd = 7)
+```
+
+This gives $F(180)\approx0.9234$. Therefore:
+
+$$
+P(X>180)=1-F(180)\approx1-0.9234=0.0766.
+$$
+So, under this model, about **7.7% of students** exceed 180 cm.
+
+In R, we can also obtain the upper-tail probability directly by setting `lower.tail = FALSE`:
+
+```{r}
+#| code-fold: show
+pnorm(180, mean = 170, sd = 7, lower.tail = FALSE)
+```
+
+arriving at the same result.
+
+
+## Standardisation: how far from the mean?
+
+A **z-score** expresses distance from the mean in SD units:
+
+$$
+Z=\frac{X-\mu}{\sigma}.
+$$
+
+- Subtracting the mean centres the distribution at zero.
+- Dividing by the SD rescales it to have a standard deviation of one.
+
+For a normally distributed variable, standardisation gives a a new variable $Z$:
+
+$$
+Z \sim N(0,1),
+$$
+
+that follows the **standard normal distribution**.
+
+Given our height example, for a height of 180 cm:
+
+$$
+z=\frac{180-170}{7}\approx1.43.
+$$
+
+This height is about **1.43 SD above the mean**.
+
+Standardisation changes the scale, but not the corresponding probability. Being above 180 cm is equivalent to having a z-score above $10/7 \approx 1.43$.
+
+Writing $\Phi$ for the standard normal cumulative distribution function:
+
+$$
+\begin{aligned}
+P(X>180)
+&=P\left(Z>\frac{180-170}{7}\right)\\
+&=1-\Phi\left(\frac{10}{7}\right)\\
+&\approx0.0766.
+\end{aligned}
+$$
+
+We get the same probability in R using the standard normal distribution, which is the default for `pnorm()`:
+
+```{r}
+#| code-fold: show
+
+z <- (180 - 170) / 7
+
+pnorm(z, lower.tail = FALSE)
+```
+
+## Percentiles: finding a cutoff
+
+So far, we have started with a height and calculated a probability.
+Now we reverse the question:
+
+**Below which height do 95% of students fall?**
+
+The **95th percentile**, $x_{0.95}$, satisfies:
+
+$$
+P(X\leq x_{0.95})=0.95.
+$$
+
+We first find this cutoff on the standard normal scale.
+
+The symbol $\Phi$ denotes the **standard normal cumulative distribution function**:
+
+$$
+\Phi(z)=P(Z\leq z).
+$$
+
+It gives the probability below a specified z-score.
+Its inverse, $\Phi^{-1}$, goes in the opposite direction: it gives the z-score for a specified cumulative probability.
+
+For a probability of 0.95:
+
+$$
+z_{0.95}=\Phi^{-1}(0.95)\approx1.645.
+$$
+
+This value comes from the standard normal distribution: approximately 95% of its area lies below 1.645.
+We obtain it using software or a standard normal table.
+
+In R:
+
+```{r}
+#|code-fold: show
+qnorm(0.95)
+```
+
+To convert this z-score back to centimetres, we multiply
+by the SD and add the mean:
+
+$$
+\begin{aligned}
+x_{0.95}
+&=\mu+\sigma z_{0.95}\\
+&\approx170+7\times1.645\\
+&\approx181.5\text{ cm}.
+\end{aligned}
+$$
+
+We can also obtain the height cutoff directly in R:
+
+```{r}
+qnorm(0.95, mean = 170, sd = 7)
+```
+
+Under our model, 95% of students are at or below approximately 181.5 cm, and 5% are above it.
+
+A percentile converts a probability into a cutoff. In R:
+
+- `pnorm()` goes from a value to a cumulative probability;
+- `qnorm()` goes from a cumulative probability to a value.
+
+
+## Discrete outcomes: counting students
+
+Not all outcomes are continuous. In life sciences, we may instead be interested in counts, such as the number of bacterial colonies on a plate or the number of sequencing reads assigned to a gene. The same probability concepts apply, but discrete outcomes are described using probabilities at specific values rather than areas under a continuous curve.
+
+Let's imagine we are interested in how many students in a sample are taller than 180 cm. We sample 20 PhD students from a course at UU and record how many of them are taller than 180 cm.
+
+Let $K$ denote this count. Its possible values are:
+
+$$
+K\in\{0,1,2,\ldots,20\}.
+$$
+
+Unlike height, this is a **discrete random variable**: it can take only specific, whole-number values, from 0 to 20.
+
+## From one student to a count
+
+For one student, the outcome “taller than 180 cm or not” can be coded as 1 or 0, respectively.
+
+This follows a **Bernoulli distribution**, which describes a single random outcome with two possible values:
+
+- $1$: success
+- $0$: failure
+
+If the probability of success is $p$, then the probability of failure is $1-p$:
+
+$$
+P(Y=y)=
+\begin{cases}
+p, & y=1,\\
+1-p, & y=0.
+\end{cases}
+$$
+
+The expected value and variance are:
+
+$$
+E[Y]=p,
+\qquad
+\operatorname{Var}(Y)=p(1-p).
+$$
+
+In our example, for one randomly selected student:
+
+- $Y=1$ if the student is taller than 180 cm,
+- $Y=0$ otherwise.
+
+Since $X$ denotes the student's height, under our height model:
+
+$$
+p=P(X>180)\approx0.0766.
+$$
+
+Thus:
+
+$$
+Y \sim \operatorname{Bernoulli}(0.0766).
+$$
+
+So the Bernoulli distribution describes whether **one student** is taller than 180 cm or not.
+
+A **binomial distribution** describes the number of successes in $n$ independent Bernoulli trials, where each trial has the same probability of success, $p$.
+
+If $Y_i$ denotes the Bernoulli outcome for student $i$, then the total number of successes is:
+
+$$
+K=\sum_{i=1}^{n}Y_i.
+$$
+
+The binomial distribution is written as:
+
+$$
+K\sim\operatorname{Bin}(n,p).
+$$
+
+The expected value and variance are:
+
+$$
+E[K]=np,
+$$
+
+$$
+\operatorname{Var}(K)=np(1-p).
+$$
+
+In our example, we sample 20 students and define a success as being taller than 180 cm. Since
+
+$$
+p=P(X>180)\approx0.0766,
+$$
+
+the number of students taller than 180 cm follows:
+
+$$
+K\sim\operatorname{Bin}(20,0.0766).
+$$
+
+The expected count is therefore:
+
+$$
+E[K]=20\times0.0766\approx1.53.
+$$
+
+This means that across many repeated samples of 20 students, the average number taller than 180 cm would be about **1.5 students**. Each individual observed count, however, must be a whole number.
+
+## Probability mass function: the probability of each count
+
+
+For a discrete random variable, the **probability mass function (PMF)** gives the probability of each possible value:
+
+$$
+p_K(k)=P(K=k).
+$$
+
+Unlike a continuous density, where probability is represented by an area, the value of a PMF is itself a probability.
+
+For a binomial random variable,
+
+$$
+K\sim\operatorname{Bin}(n,p),
+$$
+
+the probability mass function is:
+
+$$
+P(K=k)=
+\binom{n}{k}
+p^k(1-p)^{n-k},
+\qquad k=0,1,\ldots,n.
+$$
+
+Here, $\binom{n}{k}$ counts the number of ways in which exactly $k$ successes can occur among $n$ trials.
+
+In our example,
+
+$$
+K\sim\operatorname{Bin}(20,0.0766),
+$$
+
+where $K$ is the number of students taller than 180 cm among 20 independently selected students.
+
+The PMF therefore gives the probability of observing each possible count, from 0 to 20 students.
+
+We can calculate and plot these probabilities in R using `dbinom()`:
+
+```{r}
+#| label: fig-height-count
+#| echo: false
+#| fig-cap: "Probability of each possible number of students taller than 180 cm among 20 selected students."
+#| fig-height: 4
+
+p_tall <- pnorm(
+  180, mean = 170, sd = 7,
+  lower.tail = FALSE
+)
+
+k <- 0:20
+
+plot(
+  k,
+  dbinom(k, size = 20, prob = p_tall),
+  type = "h",
+  lwd = 8,
+  col = "#287C8E",
+  xlab = "Students taller than 180 cm (out of 20)",
+  ylab = "Probability"
+)
+
+```
+
+
+The height of each bar is the probability of observing that particular count. For example, the bar at $k=2$ represents:
+
+$$
+P(K=2).
+$$
+
+The probabilities across all possible counts sum to 1:
+
+$$
+\sum_{k=0}^{20} P(K=k)=1.
+$$
+
+**Compare:** for a continuous variable, a PDF gives a density and probabilities are obtained from areas. For a discrete variable, a PMF gives probabilities directly at individual values.
+
+### Calculating the probability of exactly five
+
+To find the probability that exactly five students exceed
+180 cm, evaluate the PMF at $k=5$:
+
+$$
+P(K=5)=\binom{20}{5}p^5(1-p)^{15}.
+$$
+
+In R:
+
+```{r}
+#| code-fold: show
+dbinom(5, size = 20, prob = p_tall)
+```
+
+### Cumulative distribution function: adding probabilities
+
+The **CDF has the same meaning as before**:
+it gives the probability of a value at or below a cutoff.
+
+For our count:
+
+$$
+F_K(k)=P(K\leq k)=\sum_{j=0}^{k}P(K=j).
+$$
+
+For example, the probability of four or fewer students
+exceeding 180 cm is:
+
+$$
+F_K(4)=P(K=0)+P(K=1)+\cdots+P(K=4).
+$$
+
+For continuous variables, we integrate the density.
+For discrete variables, we add the probability masses.
+
+In R, `pbinom()` evaluates the binomial CDF:
+
+```{r}
+pbinom(4, size = 20, prob = p_tall)
+```
+
+### Calculating the probability of five or more
+
+Using the complement rule:
+
+$$
+P(K\geq5)=1-P(K\leq4)=1-F_K(4).
+$$
+
+In R:
+
+```{r}
+#| code-fold: show
+pbinom(
+  4, size = 20, prob = p_tall,
+  lower.tail = FALSE
+)
+```
+
+We use **4**, because the complement of “five or more”
+is “four or fewer”.
+
+
+## Continuous vs. discrete
+
+| Concept | Continuous example: height | Discrete example: count |
+|---|---|---|
+| Random variable | $X$: one student's height | $K$: number taller than 180 cm among 20 students |
+| Model | Normal | Binomial |
+| Distribution function | PDF: $f(x)$ gives density | PMF: $p_K(k)=P(K=k)$ gives probability |
+| Probability calculation | Integrate density over an interval | Sum probabilities of individual values |
+| CDF | $F_X(x)=P(X\leq x)$ | $F_K(k)=P(K\leq k)$ |
+| R: density or mass | `dnorm()` gives density | `dbinom()` gives probability |
+| R: cumulative probability | `pnorm()` | `pbinom()` |
+| Upper tail | $P(X>180)=1-F_X(180)$ | $P(K\geq5)=1-F_K(4)$ |
+
+**The CDF has the same meaning in both cases: probability at or
+below a cutoff. The difference is how we accumulate probability:
+integration for a continuous density, summation for discrete masses.**
+
+
+## Other common distributions in life sciences
+
+Beyond normal and binomial distributions, several other
+models are useful:
+
+- **Poisson:** counts within a fixed time, area or volume,
+  such as colony counts under suitable conditions.
+  The mean and variance are equal.
+
+- **Negative binomial:** counts with more variability than
+  Poisson allows. Commonly used for RNA-seq counts across
+  biological replicates.
+
+- **Log-normal:** positive measurements whose logarithms
+  are normally distributed, such as some biological concentrations.
+
+- **Exponential:** waiting times between events occurring
+  independently at a constant rate.
+
+- **Hypergeometric:** counts when sampling without replacement
+  from a finite set, such as overlap between a selected gene
+  list and a pathway.
+
+The **t**, **chi-squared** and **F** distributions also appear
+in statistical inference, often as distributions of test statistics.
+
+**The outcome type suggests possible models; the biological
+process and study design determine whether their assumptions
+are reasonable.**
+
+
+::: {.callout-important}
+## Key message
+
+A probability model lets us move from describing possible
+outcomes to calculating how likely they are, under stated assumptions.
+
+For continuous measurements, probabilities are areas under
+a density curve; for discrete counts, they are sums of
+probability masses. In both cases, the CDF gives the probability
+at or below a cutoff, while a percentile answers the reverse
+question: which cutoff corresponds to a given probability?
+:::---
+title: "Repeating the sampling"
+subtitle: "Statistical Methods for Life Sciences"
+format:
+  html:
+    toc: true
+    number-sections: true
+---
+
+# Repeat the sampling
+
+## From individual heights to study results
+
+So far, we have described the height of one randomly selected
+student. In a study, we usually measure several students
+and calculate a summary, such as their mean height.
+
+**If we repeated the study with different students,
+would we obtain the same mean?**
+
+A **parameter**, such as the population mean $\mu$, describes
+the population. A **statistic**, such as the sample mean
+$\bar{x}$, is calculated from the sample.
+
+Before sampling, the sample mean is itself a random variable:
+
+$$
+\bar{X}=\frac{1}{n}\sum_{i=1}^{n}X_i.
+$$
+
+After collecting the data, we observe its value, $\bar{x}$.
+
+## Imagine repeating the study
+
+Using our hypothetical population with mean 170 cm
+and SD 7 cm:
+
+1. Randomly sample five students.
+2. Calculate their mean height.
+3. Repeat the study with another random sample of five students.
+4. Collect the means from many repetitions.
+
+The means differ between samples, but their expected value
+is the population mean:
+
+$$
+E[\bar{X}]=\mu=170\text{ cm}.
+$$
+
+The distribution of means across repeated samples is called
+the **sampling distribution of the sample mean**.
+
+## Simulating repeated studies
+
+We can explore this by generating independent heights
+from our normal model.
+
+**Predict:** Will sample means vary as much as individual heights?
+What changes when each study includes 100 students instead of five?
+
+```{r}
+#| label: fig-sampling-means
+#| echo: false
+#| fig-cap: "Individual heights and sample means use the same horizontal scale. Larger samples produce less variable means."
+#| fig-height: 4
+
+set.seed(2026)
+mu <- 170
+sigma <- 7
+
+individuals <- rnorm(10000, mean = mu, sd = sigma)
+
+means5 <- replicate(
+  10000, mean(rnorm(5, mean = mu, sd = sigma))
+)
+
+means100 <- replicate(
+  10000, mean(rnorm(100, mean = mu, sd = sigma))
+)
+
+local({
+  old_par <- par(mfrow = c(1, 3))
+  on.exit(par(old_par))
+
+  values <- list(individuals, means5, means100)
+  titles <- c("Individual heights", "Means: n = 5", "Means: n = 100")
+
+  for (i in seq_along(values)) {
+
+    if (i == "1") {xlabel = "Height (cm)"} else { xlabel = "Mean height (cm)" }
+    hist(
+      values[[i]], breaks = 30,
+      xlim = c(140, 200),
+      main = titles[i],
+      xlab = xlabel,
+      ylab = "Frequency",
+      col = "#8FC4CF", border = "white"
+    )
+    abline(v = mu, lty = 2)
+  }
+})
+```
+
+All three distributions are centred near 170 cm.
+However, **sample means vary less than individual heights**,
+and means from larger samples vary less than those from smaller samples.
+
+This idea also applies to other statistics:
+a proportion or a difference between two means
+has its own sampling distribution.
+
+## Why do the sample means look normal?
+
+In our example, the population is normal. With independent
+observations, the sample mean is therefore normally distributed
+at any sample size.
+
+The **central limit theorem** extends this idea:
+for independent, identically distributed observations with
+finite variance, the standardised sample mean approaches
+a normal distribution as sample size increases.
+
+This does **not** mean the individual observations become normal.
+How large a sample is needed for a useful approximation
+depends on the population distribution.
+
+## What if we only have data from one study?
+
+The simulation above assumes we know the population distribution.
+In practice, we usually have only the data we collected.
+
+For example, measuring 20 students gives us **one sample
+containing 20 observations**, not 20 separate samples.
+
+Can we use this dataset to approximate how much the mean
+would vary if we repeated the study?
+
+**Bootstrap: resampling the observed data**
+
+The **bootstrap** uses the observed sample as an approximation
+to the population.
+
+Imagine putting the 20 recorded heights on cards:
+
+1. Draw one card at random, record its value and return it.
+2. Repeat until you have drawn 20 values.
+3. Calculate their mean.
+4. Repeat this process many times.
+
+Returning each card means sampling **with replacement**:
+a recorded height may appear several times, while others
+may not appear in a particular resample.
+
+Without replacement, drawing all 20 cards would always
+give the original dataset and the same mean.
+
+```{r}
+#| label: fig-bootstrap-means
+#| echo: false
+#| fig-cap: "Bootstrap means from repeated resampling of one illustrative dataset."
+#| fig-height: 4
+
+set.seed(2027)
+
+# Illustrative data from one study of 20 students
+heights <- rnorm(20, mean = 170, sd = 7)
+
+bootstrap_means <- replicate(
+  10000,
+  mean(sample(heights, size = length(heights), replace = TRUE))
+)
+
+hist(
+  bootstrap_means, breaks = 30,
+  main = "Bootstrap distribution of the mean",
+  xlab = "Mean height (cm)",
+  ylab = "Frequency",
+  col = "#8FC4CF", border = "white"
+)
+
+abline(v = mean(heights), lty = 2, lwd = 2)
+```
+
+The bootstrap means are centred near the **observed sample mean**,
+which need not equal the population mean.
+
+Their spread estimates how much the sample mean varies
+between studies. Resampling does not create new biological
+information: it uses the information in our existing dataset.
+
+This simple bootstrap assumes independent observations
+and cannot correct selection bias or guarantee that a small
+sample represents the population well.
+
+::: {.callout-important}
+## Key message
+
+A study's result, such as a sample mean, varies between samples
+and has its own sampling distribution.
+
+We can explore this variation by simulating repeated studies
+from a population model, or approximate it by bootstrapping
+the data from one study.
+:::
+
+Next: **how do we quantify the spread of these sample means?**
+This leads to standard error.---
+title: "Describing precision"
+subtitle: "Statistical Methods for Life Sciences"
+format:
+  html:
+    toc: true
+    number-sections: true
+---
+
+## How variable is a sample mean?
+
+In the previous section, we saw that sample means vary
+between repeated studies. The **standard error (SE)**
+quantifies this variation.
+
+- **Standard deviation (SD):** how much individual heights vary.
+- **Standard error (SE) of the mean:** how much sample means vary across repeated samples of the same size.
+
+SE is the SD of the mean's sampling distribution.
+A smaller SE means a more precise estimate of the population mean.
+
+For independent observations with common variance:
+
+$$
+\operatorname{SE}(\bar{X})=\frac{\sigma}{\sqrt{n}}.
+$$
+
+In our height model, the population SD is 7 cm:
+
+$$
+\begin{aligned}
+n=5:&\quad \operatorname{SE}(\bar{X})=\frac{7}{\sqrt{5}}
+\approx3.13\text{ cm},\\
+n=100:&\quad \operatorname{SE}(\bar{X})=\frac{7}{\sqrt{100}}
+=0.70\text{ cm}.
+\end{aligned}
+$$
+
+Increasing sample size makes the mean more precise.
+It does not reduce the biological variability among individuals.
+
+## Estimating SE from our data
+
+Usually, we do not know the population SD, $\sigma$.
+We estimate it using the sample SD, $s$ instead:
+
+$$
+\widehat{\operatorname{SE}}(\bar{X})=\frac{s}{\sqrt{n}}.
+$$
+In R, using our recorded heights:
+
+```{r}
+heights <- rnorm(20, mean = 170, sd = 7)
+
+
+
+```
+
+```{r}
+#| code-fold: show
+sd(heights) / sqrt(length(heights))
+```
+
+We can also estimate SE using bootstrapping by calculating the SD of the bootstrap means. 
+For example, using the bootstrap means from the previous section, we get:
+
+```{r}
+#| code-fold: show
+
+set.seed(2027)
+bootstrap_means <- replicate(
+  10000,
+  mean(sample(heights, size = length(heights), replace = TRUE)))
+
+sd(bootstrap_means)
+```
+
+Both estimate the sampling variability of the mean, although their numerical results need not be identical.
+
+## More measurements or more individuals?
+
+To estimate the population’s mean height, we could measure:
+
+- Five students twenty times each, or
+- 100 different students once each.
+
+Which method would give us more accurate results?
+
+::: {.callout-tip title="Solution" collapse="true"}
+
+Both methods produce 100 measurements, but they do not provide the same precision.
+
+In the formula
+
+$$
+SE=\frac{s}{\sqrt{n}},
+$$
+
+$s$ describes variation between students, and $n$ is the
+number of independent students.
+
+If the between-student SD is approximately 7 cm:
+
+- Five students: $SE\approx7/\sqrt{5}=3.13$ cm.
+- 100 students: $SE\approx7/\sqrt{100}=0.70$ cm.
+
+Repeated measurements can help us measure each person’s height
+more accurately. However, those five students might still
+happen to be unusually tall or short.
+
+**For estimating the population mean, studying 100 different
+students generally gives greater precision**, assuming
+measurements are reasonably accurate.
+
+In biological experiments, this explains why technical
+replicates do not replace independent biological replicates.
+
+:::
+
+
+## How unusual is an observed sample mean?
+
+Previously, we asked whether an individual height was unusual. 
+
+Now we ask whether a **sample mean** is unusual.
+
+Assume our normal population model with mean 170 cm
+and known SD 7 cm. For 100 independent students:
+
+$$
+\bar{X}\sim N\left(170,\frac{7^2}{100}\right).
+$$
+
+Its mean is 170 cm and its SE is 0.70 cm.
+
+Suppose we observe a sample mean of 172 cm.
+We express its distance from the assumed population mean in **SE units**, rather than individual SD units:
+
+$$
+z=\frac{\bar{x}-\mu_0}{\sigma/\sqrt{n}}
+=\frac{172-170}{0.70}\approx2.86.
+$$
+
+The observed mean is about 2.86 SE above the assumed mean.
+
+Under this model:
+
+$$
+P(\bar{X}\geq172)
+=1-\Phi\left(\frac{172-170}{0.70}\right)
+\approx0.0021.
+$$
+In R:
+
+```{r}
+pnorm(
+  172,
+  mean = 170,
+  sd = 7 / sqrt(100),
+  lower.tail = FALSE
+)
+```
+
+So a sample mean of this high among 100 independent students is unusual, with probability of about 0.2%. 
+
+In contrast, an **individual height** of 172 cm or higher
+is common under the same model. Here, we use the individual
+SD of 7 cm:
+
+$$
+P(X\geq172)
+=1-\Phi\left(\frac{172-170}{7}\right)
+\approx0.3875=38.75\%.
+$$
+
+```{r}
+#| code-fold: show
+pnorm(172, mean = 170, sd = 7, lower.tail = FALSE)
+```
+
+The cutoff is the same, but sample means vary much less than individual heights.
+
+
+This calculation assumes the population model is correct. It does **not** give the probability that the model is correct.
+
+## Return to the two research groups
+
+Our opening example compared sample means of 172 and 175 cm.
+
+We now know that sample means vary, even when both groups
+come from the same population. How much they vary depends
+on individual variability, sample size and study design.
+
+The next question is:
+
+**Is the observed difference compatible with sampling variation,
+or does it provide evidence of a difference between populations?**
+
+This is where **statistical inference** comes in.
+In the next session, we will use hypothesis tests and
+confidence intervals to assess differences and their uncertainty.
+
+::: {.callout-important}
+## Key message
+
+SD describes variation among individuals; SE describes
+how much an estimate varies across repeated samples.
+
+More independent individuals generally give a more precise
+estimate. To judge whether a study result is unusual,
+we compare it with its expected sampling variability
+under an assumed model.
+
+This connects probability to statistical inference:
+assessing evidence and quantifying uncertainty.
+:::

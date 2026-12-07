@@ -20,7 +20,7 @@ website:
   # Set this to false when you create your first training instance:
   # the banner disappears.
 
-  template: true
+  template: false
 
   # ==================================================
   # Banner for older instances
@@ -350,6 +350,10 @@ content:
 
 
   sections:
+
+    - id: Probability
+      label: "Probability
+      title: "Probability theory
 
     - id: module-1
       label: "Module 1"
