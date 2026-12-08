@@ -32,7 +32,7 @@ options(digits=2)
 
 :::{.columns}
 :::{.column width="7%"}
-![](../figures/Lampa.jpg)
+![](figures/Lampa.jpg)
 :::
 :::{.column width="92%"}
 A **hypothesis test** is a type of inference used to evaluate if a hypothesis about a population is supported by the observations of a random sample (i.e by the data available).
@@ -43,7 +43,7 @@ Typically, the hypotheses that are tested are assumptions about properties of a 
 
 . . .
 
-![](../figures/hypotestest.jpg){width=50% fig-align="center"}
+![](figures/hypotestest.jpg){width=50% fig-align="center"}
 
 
 ## A first hypothesis test example
@@ -514,7 +514,7 @@ o <- sample(1:(2*n))
 x <- rnorm(2*n, 25, 3)
 sc <- 4
 for (i in o) {
-  cat(sprintf('![](../figures/Mus.jpg){width=%i data-id="%s"}', round(x[i]*sc), name[i]))
+  cat(sprintf('![](figures/Mus.jpg){width=%i data-id="%s"}', round(x[i]*sc), name[i]))
 }
 ```
 
@@ -538,21 +538,21 @@ High-fat diet
 ::: r-hstack
 ```{r results="asis"}
 for (i in 1:4) {
-  cat(sprintf('![](../figures/Mus.jpg){width=%i data-id="%s"}', round(x[i]*sc), name[i])) 
+  cat(sprintf('![](figures/Mus.jpg){width=%i data-id="%s"}', round(x[i]*sc), name[i])) 
 }
 ```
 :::
 ::: r-hstack
 ```{r results="asis"}
 for (i in 5:8) {
-  cat(sprintf('![](../figures/Mus.jpg){width=%i data-id="%s"}', round(x[i]*sc), name[i])) 
+  cat(sprintf('![](figures/Mus.jpg){width=%i data-id="%s"}', round(x[i]*sc), name[i])) 
 }
 ```
 :::
 ::: r-hstack
 ```{r results="asis"}
 for (i in 9:12) {
-  cat(sprintf('![](../figures/Mus.jpg){width=%i data-id="%s"}', round(x[i]*sc), name[i])) 
+  cat(sprintf('![](figures/Mus.jpg){width=%i data-id="%s"}', round(x[i]*sc), name[i])) 
 }
 ```
 :::
@@ -565,21 +565,21 @@ Ordinary diet
 ::: r-hstack
 ```{r results="asis"}
 for (i in 13:16) {
-  cat(sprintf('![](../figures/Mus.jpg){width=%i data-id="%s"}\n', round(x[i]*sc), name[i])) 
+  cat(sprintf('![](figures/Mus.jpg){width=%i data-id="%s"}\n', round(x[i]*sc), name[i])) 
 }
 ```
 :::
 ::: r-hstack
 ```{r results="asis"}
 for (i in 17:20) {
-  cat(sprintf('![](../figures/Mus.jpg){width=%i data-id="%s"}\n', round(x[i]*sc), name[i])) 
+  cat(sprintf('![](figures/Mus.jpg){width=%i data-id="%s"}\n', round(x[i]*sc), name[i])) 
 }
 ```
 :::
 ::: r-hstack
 ```{r results="asis"}
 for (i in 21:24) {
-  cat(sprintf('![](../figures/Mus.jpg){width=%i data-id="%s"}\n', round(x[i]*sc), name[i])) 
+  cat(sprintf('![](figures/Mus.jpg){width=%i data-id="%s"}\n', round(x[i]*sc), name[i])) 
 }
 ```
 :::
@@ -605,21 +605,21 @@ High-fat diet
 ::: r-hstack
 ```{r results="asis"}
 for (i in 1:4) {
-  cat(sprintf('![](../figures/Mus.jpg){width=%i data-id="%s"}', round(xHF[i]*sc), name[i]))
+  cat(sprintf('![](figures/Mus.jpg){width=%i data-id="%s"}', round(xHF[i]*sc), name[i]))
 }
 ```
 :::
 ::: r-hstack
 ```{r results="asis"}
 for (i in 5:8) {
-  cat(sprintf('![](../figures/Mus.jpg){width=%i data-id="%s"}', round(xHF[i]*sc), name[i]))
+  cat(sprintf('![](figures/Mus.jpg){width=%i data-id="%s"}', round(xHF[i]*sc), name[i]))
 }
 ```
 :::
 ::: r-hstack
 ```{r results="asis"}
 for (i in 9:12) {
-  cat(sprintf('![](../figures/Mus.jpg){width=%i data-id="%s"}', round(xHF[i]*sc), name[i]))
+  cat(sprintf('![](figures/Mus.jpg){width=%i data-id="%s"}', round(xHF[i]*sc), name[i]))
 }
 ```
 :::
@@ -633,21 +633,21 @@ Ordinary diet
 ::: r-hstack
 ```{r results="asis"}
 for (i in 1:4) {
-  cat(sprintf('![](../figures/Mus.jpg){width=%i data-id="%s"}\n', round(xN[i]*sc), name[12+i]))
+  cat(sprintf('![](figures/Mus.jpg){width=%i data-id="%s"}\n', round(xN[i]*sc), name[12+i]))
 }
 ```
 :::
 ::: r-hstack
 ```{r results="asis"}
 for (i in 5:8) {
-  cat(sprintf('![](../figures/Mus.jpg){width=%i data-id="%s"}\n', round(xN[i]*sc), name[12+i]))
+  cat(sprintf('![](figures/Mus.jpg){width=%i data-id="%s"}\n', round(xN[i]*sc), name[12+i]))
 }
 ```
 :::
 ::: r-hstack
 ```{r results="asis"}
 for (i in 9:12) {
-  cat(sprintf('![](../figures/Mus.jpg){width=%i data-id="%s"}\n', round(xN[i]*sc), name[12+i]))
+  cat(sprintf('![](figures/Mus.jpg){width=%i data-id="%s"}\n', round(xN[i]*sc), name[12+i]))
 }
 ```
 :::
@@ -746,7 +746,7 @@ The 24 mice were initially from the same population. Depending on how the mice a
 ```{r results="asis"}
 sc <- 2
 for (i in o) {
-  cat(sprintf('![](../figures/Mus.jpg){width=%i data-id="%s"}', round(c(xHF, xN)[i]*sc), name[i]))
+  cat(sprintf('![](figures/Mus.jpg){width=%i data-id="%s"}', round(c(xHF, xN)[i]*sc), name[i]))
 }
 ```
 :::
@@ -769,14 +769,14 @@ The 24 mice were initially from the same population. Depending on how the mice a
 sc <- 2
 o2 <- sample(o)
 for (i in o2[1:12]) {
-  cat(sprintf('![](../figures/Mus.jpg){width=%i data-id="%s"}', round(c(xHF, xN)[i]*sc), name[i]))
+  cat(sprintf('![](figures/Mus.jpg){width=%i data-id="%s"}', round(c(xHF, xN)[i]*sc), name[i]))
 }
 ```
 :::
 :::{.column width="40%"}
 ```{r results="asis"}
 for (i in o2[13:24]) {
-  cat(sprintf('![](../figures/Mus.jpg){width=%i data-id="%s"}', round(c(xHF, xN)[i]*sc), name[i]))
+  cat(sprintf('![](figures/Mus.jpg){width=%i data-id="%s"}', round(c(xHF, xN)[i]*sc), name[i]))
 }
 ```
 :::
